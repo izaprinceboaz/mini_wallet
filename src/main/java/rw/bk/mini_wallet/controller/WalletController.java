@@ -1,5 +1,21 @@
 package rw.bk.mini_wallet.controller;
 
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import rw.bk.mini_wallet.service.WalletService;
+
+@RestController
+@RequestMapping("/api")
 public class WalletController {
+    
+    private final WalletService walletService;
+
+    public WalletController(WalletService walletService) {
+        this.walletService = walletService;
+    }
+
+    @GetMapping("/account/{accountNumber}")
     
 }
