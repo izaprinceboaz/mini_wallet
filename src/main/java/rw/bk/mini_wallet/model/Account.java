@@ -22,4 +22,12 @@ public class Account {
     public long getBalance() {
         return balance;
     }
+
+    public void debit(long amount) {
+        this.balance -= amount ;
+    }
+
+    public void credit(long amount) {
+        this.balance += amount ;
+    }
 }
