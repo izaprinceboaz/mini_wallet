@@ -17,10 +17,10 @@ import rw.bk.mini_wallet.model.Transfer;
 @Component
 public class CsvLoader {
 
-    Path path = Path.of("data/accounts.csv");    
+    Path accountPath = Path.of("data/accounts.csv");    
     public Map<String, Account> loadAccounts() throws IOException {
         
-        List<String> lines = Files.readAllLines(path);
+        List<String> lines = Files.readAllLines(accountPath);
         Map<String, Account> accounts = new LinkedHashMap<>();
 
         int linesLength = lines.size();
@@ -44,10 +44,10 @@ public class CsvLoader {
         return accounts;
     }
 
-
+    Path transfersPath = Path.of("data/transfers.csv");  
     public List<Transfer> loadTransfers() throws IOException {
         
-        List<String> lines = Files.readAllLines(path);
+        List<String> lines = Files.readAllLines(transfersPath);
         List<Transfer> transfers = new ArrayList<>();
 
         int linesLength = lines.size();
