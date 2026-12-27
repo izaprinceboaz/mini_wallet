@@ -1,6 +1,13 @@
 package rw.bk.mini_wallet.service;
 
+import java.util.Map;
+
 import org.springframework.stereotype.Service;
+
+import rw.bk.mini_wallet.model.Account;
+import rw.bk.mini_wallet.model.Transfer;
+import rw.bk.mini_wallet.model.TransferResult;
+import rw.bk.mini_wallet.model.TransferStatus;
 
 @Service
 public class WalletService {
@@ -14,5 +21,44 @@ public class WalletService {
         return amount / 100L;
     }
 
+    public TransferResult proccessTransfer(Map<String, Account> accounts, Transfer transfer, long[] totalFeesHolder) {
+        
+        String id = transfer.getId();
+        String fromAccount = transfer.getFromAccount();
+        String toAccount = transfer.getToAccount();
+        long amount = transfer.getAmount();
+
+
+        if ( amount <= 0) {
+            return new TransferResult(id, TransferStatus.REJECTED, 0,0,0, "Amount must be greater than 0 RWF");
+        }
+
+        if ( fromAccount == null || toAccount == null) {
+            return  new TransferResult(id, TransferStatus.REJECTED, 0,0,0, "Sender and Receiver account numbers must available");
+        }
+
+        if (fromAccount == toAccount) {
+            return new TransferResult(id, TransferStatus.REJECTED, 0,0,0,"Sender and Receiver accounts cant be the same.");
+        }
+
+        Account sender = accounts.get(fromAccount);
+        Account receiver = accounts.get(toAccount);
+
+        if (sender == null) {
+            return new TransferResult(id, TransferStatus.REJECTED, 0,0,0,"Sender account doesnt exist"+ sender);
+        } else if (receiver == null) {
+            return new TransferResult(id, TransferStatus.REJECTED, 0,0,0,"Receiver account doesnt exist"+ receiver);
+        } 
+
+        long fee = calculateFee(amount);
+        long totalDebited = amount + fee;
+        long balance = sender.getBalance();
+
+        if (balance < totalDebited ) {
+            return new TransferResult(id, TransferStatus.REJECTED, 0,0,0,"Sender doesnt have enough funds");
+        }
+
+        return new TransferResult(id, TransferStatus.ACCEPTED, amount, fee, totalDebited, "Transaction successful." );
+    }
     
 }
