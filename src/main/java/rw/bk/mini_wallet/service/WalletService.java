@@ -76,6 +76,9 @@ public class WalletService {
         sender.debit(totalDebited);
         receiver.credit(amount);
 
+        sender.setBalance(sender.getBalance() - totalDebited);
+        receiver.setBalance(receiver.getBalance() + amount);
+
         return new TransferResult(id, TransferStatus.ACCEPTED, amount, fee, totalDebited, "Transaction successful." );
     }
 
