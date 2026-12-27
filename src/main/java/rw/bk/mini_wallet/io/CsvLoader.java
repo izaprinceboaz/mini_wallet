@@ -6,15 +6,19 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
+
+import org.springframework.stereotype.Component;
+
 import java.util.List;
 
 import rw.bk.mini_wallet.model.Account;
 import rw.bk.mini_wallet.model.Transfer;
 
+@Component
 public class CsvLoader {
 
     Path path = Path.of("data/accounts.csv");    
-    public Map<String, Account> loadAccounts(Path path) throws IOException {
+    public Map<String, Account> loadAccounts() throws IOException {
         
         List<String> lines = Files.readAllLines(path);
         Map<String, Account> accounts = new LinkedHashMap<>();
@@ -41,14 +45,14 @@ public class CsvLoader {
     }
 
 
-    public List<Transfer> loadTransfers(Path path) throws IOException {
+    public List<Transfer> loadTransfers() throws IOException {
         
         List<String> lines = Files.readAllLines(path);
         List<Transfer> transfers = new ArrayList<>();
 
         int linesLength = lines.size();
 
-        for (int i = 0; i < linesLength; i++) {
+        for (int i = 1; i < linesLength; i++) {
             String line = lines.get(i).trim();
 
             if (line.isEmpty()) {
