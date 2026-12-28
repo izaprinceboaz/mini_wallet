@@ -6,11 +6,11 @@ import 'package:mini_wallet_mobile/models/TransferResult.dart';
 
 class Api {
   
-  static const String _baseUrl = "http://10.0.2.2:8080/api";
+  static const String _baseUrl = "http://10.0.2.2:8080";
 
   Future<List<Account>> getAccounts() async {
     final response = await http.get(
-      Uri.parse('$_baseUrl/account')
+      Uri.parse('$_baseUrl/accounts')
     );
 
     if (response.statusCode != 200) {
@@ -25,7 +25,7 @@ class Api {
 
   Future<Account> getAccount(String accountNumber) async{
     final response = await http.get(
-      Uri.parse('$_baseUrl/account/$accountNumber'),
+      Uri.parse('$_baseUrl/accounts/$accountNumber'),
     );
 
     if (response.statusCode != 200) {

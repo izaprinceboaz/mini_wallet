@@ -15,7 +15,7 @@ import rw.bk.mini_wallet.model.TransferResult;
 import rw.bk.mini_wallet.service.WalletService;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping
 public class WalletController {
     
     private final WalletService walletService;
@@ -24,12 +24,12 @@ public class WalletController {
         this.walletService = walletService;
     }
 
-    @GetMapping("/account")
+    @GetMapping("/accounts")
     public List<Account> getAccounts() {
         return walletService.getAccounts();
     }
 
-    @GetMapping("/account/{accountNumber}")
+    @GetMapping("/accounts/{accountNumber}")
     public Account getAccount(@PathVariable String accountNumber) {
         return walletService.getAccount(accountNumber);
     }

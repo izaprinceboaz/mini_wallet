@@ -19,7 +19,6 @@ class AccountProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Errors are not caught here, so the form can show them to the user.
   Future<TransferResult> sendTransfer(String fromAccount, String toAccount, int amount) async {
     final result = await _api.sendTransfer(fromAccount, toAccount, amount);
     await loadAccounts();
