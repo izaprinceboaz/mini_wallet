@@ -86,6 +86,10 @@ public class WalletService {
         return accounts.get(accountNumber);
     }
 
+    public List<Account> getAccounts() {
+        return new ArrayList<>(accounts.values());
+    }
+
     public List<TransferResult> makeTransfer() {
         List<TransferResult> results = new ArrayList<>();
         long totalFeesCollected = 0L;

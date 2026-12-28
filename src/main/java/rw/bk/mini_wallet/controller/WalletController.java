@@ -21,6 +21,11 @@ public class WalletController {
         this.walletService = walletService;
     }
 
+    @GetMapping("/account")
+    public List<Account> getAccounts() {
+        return walletService.getAccounts();
+    }
+
     @GetMapping("/account/{accountNumber}")
     public Account getAccount(@PathVariable String accountNumber) {
         return walletService.getAccount(accountNumber);

@@ -7,9 +7,24 @@ class Api {
   
   static const String _baseUrl = "http://10.0.2.2:8080/api";
 
+  Future<List<Account>> getAccounts() async {
+    final response = await http.get(
+      Uri.parse('$_baseUrl/account')
+    );
+
+    if (response.statusCode != 200) {
+      throw Exception('Failed to load account (${response.statusCode})');
+    }
+    
+    final list = jsonDecode(response.body) as List<dynamic>;
+    return list
+        .map((item) => Account.fromJson(item as Map<String, dynamic>))
+        .toList();
+  }
+
   Future<Account> getAccount(String accountNumber) async{
     final response = await http.get(
-      Uri.parse('$_baseUrl/accounts/$accountNumber'),
+      Uri.parse('$_baseUrl/account/$accountNumber'),
     );
 
     if (response.statusCode != 200) {

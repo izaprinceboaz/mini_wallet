@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:mini_wallet_mobile/providers/account_provider.dart';
 import 'package:mini_wallet_mobile/screen/dashboard.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => AccountProvider()..loadAccounts(),
+      child: const MaterialApp(home: Dashboard()),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
