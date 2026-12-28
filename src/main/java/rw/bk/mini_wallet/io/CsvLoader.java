@@ -40,7 +40,6 @@ public class CsvLoader {
             accounts.put(accountNumber, new Account(accountNumber, name, balance));
         }
 
-        System.out.println("Accounts: " + accounts);
         return accounts;
     }
 

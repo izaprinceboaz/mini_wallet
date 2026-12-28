@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:mini_wallet_mobile/models/Account.dart';
+import 'package:mini_wallet_mobile/models/TransferResult.dart';
 
 class Api {
   
@@ -32,5 +33,24 @@ class Api {
     }
 
     return Account.fromJson(jsonDecode(response.body) as Map<String, dynamic>);
+  }
+
+  Future<TransferResult> sendTransfer(String fromAccount, String toAccount, int amount) async {
+    final response = await http.post(
+      Uri.parse('$_baseUrl/transfers'),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'id': 'M${DateTime.now().millisecondsSinceEpoch}',
+        'fromAccount': fromAccount,
+        'toAccount': toAccount,
+        'amount': amount,
+      }),
+    );
+
+    if (response.statusCode != 200) {
+      throw Exception('Failed to send transfer (${response.statusCode})');
+    }
+
+    return TransferResult.fromJson(jsonDecode(response.body) as Map<String, dynamic>);
   }
 }

@@ -19,6 +19,9 @@ public class WalletService {
     private static final long FREE_TRANSFER_LIMIT = 10_000L;
     private final Map<String, Account> accounts;
     private final List<Transfer> transfers;
+    private final List<TransferResult> results = new ArrayList<>();
+    private long totalFeesCollected = 0L;
+    private boolean batchProcessed = false;
     
     public long calculateFee(long amount) {
         if (amount <= FREE_TRANSFER_LIMIT) {
@@ -60,9 +63,9 @@ public class WalletService {
         Account receiver = accounts.get(toAccount);
 
         if (sender == null) {
-            return new TransferResult(id, TransferStatus.REJECTED, 0,0,0,"Sender account doesnt exist"+ sender, totalFeesCollected);
+            return new TransferResult(id, TransferStatus.REJECTED, 0,0,0,"Sender account doesnt exist", totalFeesCollected);
         } else if (receiver == null) {
-            return new TransferResult(id, TransferStatus.REJECTED, 0,0,0,"Receiver account doesnt exist"+ receiver, totalFeesCollected);
+            return new TransferResult(id, TransferStatus.REJECTED, 0,0,0,"Receiver account doesnt exist", totalFeesCollected);
         } 
 
         long fee = calculateFee(amount);
@@ -90,17 +93,40 @@ public class WalletService {
         return new ArrayList<>(accounts.values());
     }
 
-    public List<TransferResult> makeTransfer() {
-        List<TransferResult> results = new ArrayList<>();
-        long totalFeesCollected = 0L;
+    public synchronized TransferResult submitTransfer(Transfer transfer) {
+        TransferResult result = proccessTransfer(accounts, transfer, totalFeesCollected);
+        totalFeesCollected = result.totalFeesCollected();
+        results.add(result);
+        return result;
+    }
 
-        for (Transfer transfer : transfers) {
-            TransferResult result = proccessTransfer(accounts, transfer, totalFeesCollected);
-            totalFeesCollected = result.totalFeesCollected();
-            results.add(result);
+    public synchronized List<TransferResult> makeTransfer() {
+        if (!batchProcessed) {
+            for (Transfer transfer : transfers) {
+                submitTransfer(transfer);
+            }
+            batchProcessed = true;
         }
 
-        return results;
+        return new ArrayList<>(results);
     }
-    
+
+    public void printReport() {
+        List<TransferResult> transferResults = makeTransfer();
+
+        System.out.println("=== Final balances ===");
+        for (Account account : getAccounts()) {
+            System.out.println(account.getAccountNumber() + "  " + account.getName() + ": " + account.getBalance() + " RWF");
+        }
+
+        System.out.println("=== Total fees collected ===");
+        System.out.println(totalFeesCollected + " RWF");
+
+        System.out.println("=== Rejected transfers ===");
+        for (TransferResult result : transferResults) {
+            if (result.status() == TransferStatus.REJECTED) {
+                System.out.println(result.transferId() + ": " + result.reason());
+            }
+        }
+    }
 }
