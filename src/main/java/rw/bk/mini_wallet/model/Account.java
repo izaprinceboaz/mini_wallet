@@ -23,10 +23,6 @@ public class Account {
         return balance;
     }
 
-    public void setBalance(long balance) {
-        this.balance = balance;
-    }
-
     public void debit(long amount) {
         this.balance -= amount ;
     }

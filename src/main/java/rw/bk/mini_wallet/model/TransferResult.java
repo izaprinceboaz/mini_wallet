@@ -6,5 +6,6 @@ public record TransferResult(
     long amount,
     long fee,
     long totalDebited,
-    String reason
+    String reason,
+    long totalFeesCollected
 ) {}

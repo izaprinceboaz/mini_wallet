@@ -36,7 +36,7 @@ public class WalletService {
         }
     }
 
-    public TransferResult proccessTransfer(Map<String, Account> accounts, Transfer transfer) {
+    public TransferResult proccessTransfer(Map<String, Account> accounts, Transfer transfer,long totalFeesCollected) {
         
         String id = transfer.getId();
         String fromAccount = transfer.getFromAccount();
@@ -45,24 +45,24 @@ public class WalletService {
 
 
         if ( amount <= 0) {
-            return new TransferResult(id, TransferStatus.REJECTED, 0,0,0, "Amount must be greater than 0 RWF");
+            return new TransferResult(id, TransferStatus.REJECTED, 0,0,0, "Amount must be greater than 0 RWF", totalFeesCollected);
         }
 
         if ( fromAccount == null || toAccount == null) {
-            return  new TransferResult(id, TransferStatus.REJECTED, 0,0,0, "Sender and Receiver account numbers must available");
+            return  new TransferResult(id, TransferStatus.REJECTED, 0,0,0, "Sender and Receiver account numbers must available", totalFeesCollected);
         }
 
         if (fromAccount.equals(toAccount)) {
-            return new TransferResult(id, TransferStatus.REJECTED, 0,0,0,"Sender and Receiver accounts cant be the same.");
+            return new TransferResult(id, TransferStatus.REJECTED, 0,0,0,"Sender and Receiver accounts cant be the same.", totalFeesCollected);
         }
 
         Account sender = accounts.get(fromAccount);
         Account receiver = accounts.get(toAccount);
 
         if (sender == null) {
-            return new TransferResult(id, TransferStatus.REJECTED, 0,0,0,"Sender account doesnt exist"+ sender);
+            return new TransferResult(id, TransferStatus.REJECTED, 0,0,0,"Sender account doesnt exist"+ sender, totalFeesCollected);
         } else if (receiver == null) {
-            return new TransferResult(id, TransferStatus.REJECTED, 0,0,0,"Receiver account doesnt exist"+ receiver);
+            return new TransferResult(id, TransferStatus.REJECTED, 0,0,0,"Receiver account doesnt exist"+ receiver, totalFeesCollected);
         } 
 
         long fee = calculateFee(amount);
@@ -70,16 +70,16 @@ public class WalletService {
         long balance = sender.getBalance();
 
         if (balance < totalDebited ) {
-            return new TransferResult(id, TransferStatus.REJECTED, 0,0,0,"Sender doesnt have enough funds");
+            return new TransferResult(id, TransferStatus.REJECTED, 0,0,0,"Sender doesnt have enough funds", totalFeesCollected);
         }
 
         sender.debit(totalDebited);
         receiver.credit(amount);
 
-        sender.setBalance(sender.getBalance() - totalDebited);
-        receiver.setBalance(receiver.getBalance() + amount);
 
-        return new TransferResult(id, TransferStatus.ACCEPTED, amount, fee, totalDebited, "Transaction successful." );
+        totalFeesCollected += fee;
+
+        return new TransferResult(id, TransferStatus.ACCEPTED, amount, fee, totalDebited, "Transaction successful.", totalFeesCollected);
     }
 
     public Account getAccount(String accountNumber) {
@@ -88,9 +88,12 @@ public class WalletService {
 
     public List<TransferResult> makeTransfer() {
         List<TransferResult> results = new ArrayList<>();
+        long totalFeesCollected = 0L;
 
         for (Transfer transfer : transfers) {
-            results.add(proccessTransfer(accounts, transfer));
+            TransferResult result = proccessTransfer(accounts, transfer, totalFeesCollected);
+            totalFeesCollected = result.totalFeesCollected();
+            results.add(result);
         }
 
         return results;

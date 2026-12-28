@@ -16,6 +16,9 @@ class _DashboardState extends State<Dashboard> {
       ),
       body: Column(
         children: [
+          Text("Transfer Results"),
+          SizedBox(height: 20,),
+          Text("Total fees collected"),
           
         ],
       ),
