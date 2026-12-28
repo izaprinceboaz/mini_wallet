@@ -7,7 +7,7 @@ void main() {
   runApp(
     ChangeNotifierProvider(
       create: (_) => AccountProvider()..loadAccounts(),
-      child: const MaterialApp(home: Dashboard()),
+      child: const MyApp(),
     ),
   );
 }

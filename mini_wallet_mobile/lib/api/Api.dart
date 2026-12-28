@@ -35,6 +35,21 @@ class Api {
     return Account.fromJson(jsonDecode(response.body) as Map<String, dynamic>);
   }
 
+  Future<List<TransferResult>> getTransferResults() async {
+    final response = await http.get(
+      Uri.parse('$_baseUrl/transfer')
+    );
+
+    if (response.statusCode != 200) {
+      throw Exception('Failed to load transfers (${response.statusCode})');
+    }
+
+    final list = jsonDecode(response.body) as List<dynamic>;
+    return list
+        .map((item) => TransferResult.fromJson(item as Map<String, dynamic>))
+        .toList();
+  }
+
   Future<TransferResult> sendTransfer(String fromAccount, String toAccount, int amount) async {
     final response = await http.post(
       Uri.parse('$_baseUrl/transfers'),
