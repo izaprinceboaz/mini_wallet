@@ -59,9 +59,9 @@ class _DashboardState extends State<Dashboard> {
               itemBuilder: (context, index) {
                 final transfers = provider.rejectedTransfers[index];
                 return ListTile(
-                  title: Text(transfers.transferId),
-                  subtitle: Text(transfers.reason),
-                  trailing: Text('${transfers.amount} RWF'),
+                  title: Text('Transfer ID: ${transfers.transferId}'),
+                  subtitle: Text('Reason: ${transfers.reason}'),
+                  trailing: Text(transfers.status),
                 );
               }
               ),

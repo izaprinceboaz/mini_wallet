@@ -5,8 +5,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.stereotype.Service;
+import javax.naming.NameNotFoundException;
 
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException.NotFound;
+
+import rw.bk.mini_wallet.exception.AccountNotFoundException;
 import rw.bk.mini_wallet.io.CsvLoader;
 import rw.bk.mini_wallet.model.Account;
 import rw.bk.mini_wallet.model.Transfer;
@@ -86,7 +90,11 @@ public class WalletService {
     }
 
     public Account getAccount(String accountNumber) {
-        return accounts.get(accountNumber);
+        Account account = accounts.get(accountNumber);
+        if (account == null ) {
+            throw new AccountNotFoundException(accountNumber);
+        }
+        return account;
     }
 
     public List<Account> getAccounts() {
