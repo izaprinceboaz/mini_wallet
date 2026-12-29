@@ -1,6 +1,6 @@
 # Mini Wallet
 
-A small Spring Boot program that processes a batch of transfers between accounts, applies the bank's rules and reports the result. It also has a small REST API (Part B: Backend / API).
+A small Spring Boot program that processes a batch of transfers between accounts, applies the bank's rules and reports the result. It also has a small REST API and a Flutter mobile app (Part B: Frontend / mobile) that shows balances and has a transfer form.
 
 ## How to run
 
