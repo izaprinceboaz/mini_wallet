@@ -44,6 +44,28 @@ class _DashboardState extends State<Dashboard> {
               }
               ),
           ),
+          Text("Rejected Transfers"),
+          if (provider.errorMessage != null) ...[
+            Text(provider.errorMessage!, style: TextStyle(color: Colors.red)),
+            TextButton(
+              onPressed: provider.loadAccounts,
+              child: Text("Try again"),
+            ),
+          ],
+          if (provider.isLoading) LinearProgressIndicator(),
+          Expanded(
+            child: ListView.builder(
+              itemCount: provider.rejectedTransfers.length,
+              itemBuilder: (context, index) {
+                final transfers = provider.rejectedTransfers[index];
+                return ListTile(
+                  title: Text(transfers.transferId),
+                  subtitle: Text(transfers.reason),
+                  trailing: Text('${transfers.amount} RWF'),
+                );
+              }
+              ),
+          ),
           SizedBox(height: 20,),          
           Text("Total fees collected: ${provider.totalFees} RWF"),
           SizedBox(height: 20,),

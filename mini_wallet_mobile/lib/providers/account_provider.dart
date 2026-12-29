@@ -7,9 +7,12 @@ class AccountProvider extends ChangeNotifier {
   final Api _api = Api();
 
   List<Account> accounts = [];
+  List<TransferResult> results = [];
   int totalFees = 0;
   bool isLoading = false;
   String? errorMessage;
+  List<TransferResult> get rejectedTransfers =>
+    results.where((result) => result.status == "REJECTED").toList();
 
   Future<void> loadAccounts() async {
     isLoading = true;
@@ -18,7 +21,7 @@ class AccountProvider extends ChangeNotifier {
 
     try {
       accounts = await _api.getAccounts();
-      final results = await _api.getTransferResults();
+      results = await _api.getTransferResults();
       if (results.isNotEmpty) {
         totalFees = results.last.totalFeesCollected;
       }

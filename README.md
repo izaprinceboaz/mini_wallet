@@ -6,10 +6,19 @@ A small Spring Boot program that processes a batch of transfers between accounts
 
 You need Java 17 or newer. Maven is included through the wrapper. Run the commands from the project root, because the program reads `data/accounts.csv` and `data/transfers.csv` from there.
 
-| | Windows |
+### The Backend
+
+| |  |
 |---|---|
 | Run the program | `.\mvnw.cmd spring-boot:run` |
 | Run the tests | `.\mvnw.cmd test` |
+
+### The Fronted
+| |  |
+|---|---|
+| Get dependencies | `flutter pub get` |
+| Run the program | `flutter run` |
+| Run the tests | `flutter test` |
 
 On startup, the program processes the transfers and prints the final balances, total fees and rejected transfers. The API then stays available at `http://localhost:8080` until you press Ctrl+C.
 
@@ -44,3 +53,8 @@ The response shows whether the transfer was `ACCEPTED` or `REJECTED`, the fee an
 - The CSV files are well formed.
 - A transfer rejected by a bank rule still returns HTTP 200, with the status and reason in the body.
 - Data is kept in memory, so restarting the program resets the balances to the CSV values.
+
+## What I would improve
+
+- Keep the data from the csv to a database and the updated balances are persistent.
+-
