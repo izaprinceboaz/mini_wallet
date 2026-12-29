@@ -14,8 +14,11 @@ You need Java 17 or newer. Maven is included through the wrapper. Run the comman
 | Run the tests | `.\mvnw.cmd test` |
 
 ### The Fronted
+
+
 | |  |
 |---|---|
+| First go inside | `cd mini_wallet_mobile` |
 | Get dependencies | `flutter pub get` |
 | Run the program | `flutter run` |
 | Run the tests | `flutter test` |
@@ -57,4 +60,4 @@ The response shows whether the transfer was `ACCEPTED` or `REJECTED`, the fee an
 ## What I would improve
 
 - Keep the data from the csv to a database and the updated balances are persistent.
--
+- Make the mobile app screens look better and organized.

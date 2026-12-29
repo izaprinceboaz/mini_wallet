@@ -5,10 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import javax.naming.NameNotFoundException;
-
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.HttpClientErrorException.NotFound;
 
 import rw.bk.mini_wallet.exception.AccountNotFoundException;
 import rw.bk.mini_wallet.io.CsvLoader;
