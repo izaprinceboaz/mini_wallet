@@ -72,7 +72,7 @@ public class WalletService {
         long totalDebited = amount + fee;
         long balance = sender.getBalance();
 
-        if (balance < totalDebited ) {
+        if (balance < totalDebited || balance < amount) {
             return new TransferResult(id, TransferStatus.REJECTED, 0,0,0,"Sender doesnt have enough funds", totalFeesCollected);
         }
 

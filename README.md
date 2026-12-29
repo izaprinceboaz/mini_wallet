@@ -1,0 +1,46 @@
+# Mini Wallet
+
+A small Spring Boot program that processes a batch of transfers between accounts, applies the bank's rules and reports the result. It also has a small REST API (Part B: Backend / API).
+
+## How to run
+
+You need Java 17 or newer. Maven is included through the wrapper. Run the commands from the project root, because the program reads `data/accounts.csv` and `data/transfers.csv` from there.
+
+| | Windows |
+|---|---|
+| Run the program | `.\mvnw.cmd spring-boot:run` |
+| Run the tests | `.\mvnw.cmd test` |
+
+On startup, the program processes the transfers and prints the final balances, total fees and rejected transfers. The API then stays available at `http://localhost:8080` until you press Ctrl+C.
+
+## API
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/accounts` | List all accounts |
+| GET | `/accounts/{accountNumber}` | Get one account |
+| GET | `/transfer` | List the results of all processed transfers |
+| POST | `/transfers` | Make a transfer |
+
+Example body for `POST /transfers`:
+
+```json
+{
+  "id": "T16",
+  "fromAccount": "1000123401",
+  "toAccount": "1000123408",
+  "amount": 20000
+}
+```
+
+The response shows whether the transfer was `ACCEPTED` or `REJECTED`, the fee and the reason.
+
+## Assumptions
+
+- Amounts are whole francs, so they are stored as `long` rather than decimals.
+- The 1% fee applies to the full amount, not only the part above 10,000 RWF.
+- A rejected transfer changes no balances and has no fee.
+- If a transfer breaks several rules, only the first reason found is reported. The order is: amount, same account, account exists, balance.
+- The CSV files are well formed.
+- A transfer rejected by a bank rule still returns HTTP 200, with the status and reason in the body.
+- Data is kept in memory, so restarting the program resets the balances to the CSV values.

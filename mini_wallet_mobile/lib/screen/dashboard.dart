@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mini_wallet_mobile/providers/account_provider.dart';
+import 'package:mini_wallet_mobile/screen/transfer_screen.dart';
 import 'package:provider/provider.dart';
 
 class Dashboard extends StatefulWidget {
@@ -22,6 +23,14 @@ class _DashboardState extends State<Dashboard> {
       body: Column(
         children: [
           Text("Account Balances"),
+          if (provider.errorMessage != null) ...[
+            Text(provider.errorMessage!, style: TextStyle(color: Colors.red)),
+            TextButton(
+              onPressed: provider.loadAccounts,
+              child: Text("Try again"),
+            ),
+          ],
+          if (provider.isLoading) LinearProgressIndicator(),
           Expanded(
             child: ListView.builder(
               itemCount: provider.accounts.length,
@@ -36,8 +45,18 @@ class _DashboardState extends State<Dashboard> {
               ),
           ),
           SizedBox(height: 20,),          
-          Text("Total fees collected"),
-          
+          Text("Total fees collected: ${provider.totalFees} RWF"),
+          SizedBox(height: 20,),
+          ElevatedButton(
+            onPressed: provider.accounts.isEmpty ? null : () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const TransferScreen()),
+              );
+            },
+            child: Text("New Transfer"),
+          ),
+          SizedBox(height: 40,),
         ],
       ),
     );
