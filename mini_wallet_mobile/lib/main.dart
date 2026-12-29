@@ -21,6 +21,16 @@ class MyApp extends StatelessWidget {
       title: 'Mini Wallet',
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: const Color.fromARGB(255, 39, 104, 255)),
+        scaffoldBackgroundColor: const Color(0xFFF4F6FA),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF00539F),
+          foregroundColor: Colors.white,
+        ),
+        inputDecorationTheme: const InputDecorationTheme(
+          border: OutlineInputBorder(),
+          filled: true,
+          fillColor: Colors.white,
+        ),
       ),
       home: const Dashboard(),
     );

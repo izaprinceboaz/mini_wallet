@@ -13,17 +13,23 @@ You need Java 17 or newer. Maven is included through the wrapper. Run the comman
 | Run the program | `.\mvnw.cmd spring-boot:run` |
 | Run the tests | `.\mvnw.cmd test` |
 
-### The Fronted
+On startup, the program processes the transfers and prints the final balances, total fees and rejected transfers. The API then stays available at `http://localhost:8080` until you press Ctrl+C.
 
+In the terminal you can see the Brief Report of the account balances, Total fees collected and the rejected transfers.
+
+### The Frontend
+
+Start the backend first, then open a second terminal.
 
 | |  |
 |---|---|
 | First go inside | `cd mini_wallet_mobile` |
 | Get dependencies | `flutter pub get` |
-| Run the program | `flutter run` |
+| Run on the Android emulator | `flutter run` |
+| Run on a real phone | `flutter run --dart-define=API_URL=http://YOUR-PC-IP:8080` |
 | Run the tests | `flutter test` |
 
-On startup, the program processes the transfers and prints the final balances, total fees and rejected transfers. The API then stays available at `http://localhost:8080` until you press Ctrl+C.
+A real phone must be on the same network as the computer.
 
 ## API
 
@@ -47,6 +53,8 @@ Example body for `POST /transfers`:
 
 The response shows whether the transfer was `ACCEPTED` or `REJECTED`, the fee and the reason.
 
+`GET /accounts/{accountNumber}` returns HTTP 404 if the account does not exist.
+
 ## Assumptions
 
 - Amounts are whole francs, so they are stored as `long` rather than decimals.
@@ -59,5 +67,5 @@ The response shows whether the transfer was `ACCEPTED` or `REJECTED`, the fee an
 
 ## What I would improve
 
-- Keep the data from the csv to a database and the updated balances are persistent.
-- Make the mobile app screens look better and organized.
+- Store the accounts and transfers in a database, so the balances are kept after a restart.
+- Reject a transfer whose id was already used, so a repeated request does not move the money twice.

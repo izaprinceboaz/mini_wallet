@@ -140,9 +140,12 @@ class _TransferScreenState extends State<TransferScreen> {
                 validator: _validateAmount,
               ),
               SizedBox(height: 20,),
-              ElevatedButton(
-                onPressed: _isSending ? null : _submit,
-                child: Text(_isSending ? "Sending..." : "Send"),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: _isSending ? null : _submit,
+                  child: Text(_isSending ? "Sending..." : "Send"),
+                ),
               ),
               SizedBox(height: 20,),
               Text(

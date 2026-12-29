@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mini_wallet_mobile/components/build_accounts.dart';
+import 'package:mini_wallet_mobile/components/build_rejected_transfers.dart';
 import 'package:mini_wallet_mobile/providers/account_provider.dart';
 import 'package:mini_wallet_mobile/screen/transfer_screen.dart';
 import 'package:provider/provider.dart';
@@ -16,70 +18,66 @@ class _DashboardState extends State<Dashboard> {
 
     final provider = Provider.of<AccountProvider>(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("Mini Wallet"),
-      ),
-      body: Column(
-        children: [
-          Text("Account Balances"),
-          if (provider.errorMessage != null) ...[
-            Text(provider.errorMessage!, style: TextStyle(color: Colors.red)),
-            TextButton(
-              onPressed: provider.loadAccounts,
-              child: Text("Try again"),
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text("Mini Wallet"),
+          bottom: TabBar(
+            labelColor: Colors.white,
+            unselectedLabelColor: Colors.white70,
+            indicatorColor: Colors.white,
+            tabs: [
+              Tab(text: "Accounts"),
+              Tab(text: "Rejected Transfers"),
+            ],
+          ),
+        ),
+        body: Column(
+          children: [
+            if (provider.isLoading) LinearProgressIndicator(),
+            if (provider.errorMessage != null) ...[
+              Text(provider.errorMessage!, style: TextStyle(color: Colors.red)),
+              TextButton(
+                onPressed: provider.loadAccounts,
+                child: Text("Try again"),
+              ),
+            ],
+            Expanded(
+              child: TabBarView(
+                children: [
+                  BuildAccounts(provider: provider),
+                  BuildRejectedTransfers(provider: provider),
+                ],
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  Text(
+                    "Total fees collected: ${provider.totalFees} RWF",
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      icon: Icon(Icons.send),
+                      label: Text("New Transfer"),
+                      onPressed: provider.accounts.isEmpty ? null : () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const TransferScreen()),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
-          if (provider.isLoading) LinearProgressIndicator(),
-          Expanded(
-            child: ListView.builder(
-              itemCount: provider.accounts.length,
-              itemBuilder: (context, index) {
-                final account = provider.accounts[index];
-                return ListTile(
-                  title: Text(account.name),
-                  subtitle: Text(account.accountNumber),
-                  trailing: Text('${account.balance} RWF'),
-                );
-              }
-              ),
-          ),
-          Text("Rejected Transfers"),
-          if (provider.errorMessage != null) ...[
-            Text(provider.errorMessage!, style: TextStyle(color: Colors.red)),
-            TextButton(
-              onPressed: provider.loadAccounts,
-              child: Text("Try again"),
-            ),
-          ],
-          if (provider.isLoading) LinearProgressIndicator(),
-          Expanded(
-            child: ListView.builder(
-              itemCount: provider.rejectedTransfers.length,
-              itemBuilder: (context, index) {
-                final transfers = provider.rejectedTransfers[index];
-                return ListTile(
-                  title: Text('Transfer ID: ${transfers.transferId}'),
-                  subtitle: Text('Reason: ${transfers.reason}'),
-                  trailing: Text(transfers.status),
-                );
-              }
-              ),
-          ),
-          SizedBox(height: 20,),          
-          Text("Total fees collected: ${provider.totalFees} RWF"),
-          SizedBox(height: 20,),
-          ElevatedButton(
-            onPressed: provider.accounts.isEmpty ? null : () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const TransferScreen()),
-              );
-            },
-            child: Text("New Transfer"),
-          ),
-          SizedBox(height: 40,),
-        ],
+        ),
       ),
     );
   }
